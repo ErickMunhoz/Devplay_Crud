@@ -47,7 +47,7 @@ elseif (isset($_SESSION['usuario_admin'])) {
                 <!-- O link do logo sempre aponta para a index.php, usando a variável $base_url para acertar o caminho -->
                 <a href="<?php echo $base_url; ?>index.php" class="logo-link" <?php echo !$is_admin_area ? 'aria-label="Voltar à página inicial"' : ''; ?>>
                     <!-- Nossa imagem do logo. O $base_url garante que ele ache a pasta 'imagem' não importa em qual subpasta estejamos -->
-                    <div class="logo" aria-label="DevPlay Logo"><img src="<?php echo $base_url; ?>imagem/DEV-PLAY-LOGO-Final-correto.svg" alt="logo" width="40px" height="40px"></div>
+                    <div class="logo" aria-label="DevPlay Logo"><img src="<?php echo $base_url; ?>imagem/DEV-PLAY-LOGO-Final-correto.svg" alt="logo" width="40" height="40"></div>
                 </a>
                 
                 <!-- Título principal: Se for admin, escreve 'DevPlay Admin', se for raiz escreve 'DevPlay' -->

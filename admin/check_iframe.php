@@ -1,4 +1,5 @@
 <?php
+require_once 'admin_auth.php';
 // Script para validar se uma URL permite ser encapsulada em um Iframe.
 // Checa os cabeçalhos X-Frame-Options e Content-Security-Policy.
 header('Content-Type: application/json');

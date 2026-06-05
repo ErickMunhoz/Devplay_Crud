@@ -1,4 +1,11 @@
 <?php
+/**
+ * PROCESSAMENTO ADMINISTRATIVO - DEVPLAY
+ * TCC: Arquivo refatorado para utilizar métodos POST em vez de GET em ações destrutivas (Deleção).
+ * TCC: Implementação rigorosa de verificação CSRF (Cross-Site Request Forgery) usando tokens de sessão.
+ */
+
+require_once 'admin_auth.php';
 include '../config/conexao.php';
 
 $acao = isset($_POST['acao']) ? $_POST['acao'] : (isset($_GET['acao']) ? $_GET['acao'] : '');
@@ -41,7 +48,17 @@ else if ($acao == 'editar') {
     }
 }
 else if ($acao == 'deletar') {
-    $id = $_GET['id'];
+    // Apenas aceita requisições POST para deleção
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        die("Método inválido para deleção.");
+    }
+    
+    // Verificação de CSRF
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die("Token de segurança inválido.");
+    }
+
+    $id = (int)$_POST['id'];
     $sql = "DELETE FROM jogos WHERE id=$id";
 
     if (mysqli_query($conn, $sql)) {
@@ -56,3 +73,4 @@ else if ($acao == 'deletar') {
 else {
     header("Location: listar.php");
 }
+?>

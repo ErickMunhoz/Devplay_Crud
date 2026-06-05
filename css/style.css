@@ -1,3 +1,10 @@
+/**
+ * ARQUIVO PRINCIPAL DE ESTILOS - DEVPLAY
+ * TCC: Implementação de variáveis CSS para Design System (Light/Dark mode)
+ * TCC: Utilização de Glassmorphism (Blur, fundos translúcidos) para UI Premium.
+ * TCC: Estilização de Skeletons para Perceived Performance.
+ */
+
 /* ===== RESET E CONFIGURAÇÕES GLOBAIS ===== */
 
 /* Remove margens e paddings padrão de todos os elementos */
@@ -53,6 +60,15 @@
     /* Cinza claro - bordas normais */
     --border-hover: #cbd5e1;
     /* Cinza médio - bordas em hover */
+
+    /* ===== GLASSMORPHISM ===== */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-bg-hover: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(226, 232, 240, 0.7);
+    --glass-border-hover: rgba(99, 102, 241, 0.45);
+    --glass-blur: 16px;
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8);
+    --glass-shadow-hover: 0 12px 40px 0 rgba(99, 102, 241, 0.15), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
 
     /* ===== SOMBRAS ===== */
     /* Diferentes níveis de elevação */
@@ -169,6 +185,44 @@
     /* Bordas normais no modo escuro */
     --border-hover: #475569;
     /* Bordas em hover no modo escuro */
+
+    /* ===== GLASSMORPHISM ===== */
+    --glass-bg: rgba(30, 41, 59, 0.45);
+    --glass-bg-hover: rgba(30, 41, 59, 0.65);
+    --glass-border: rgba(51, 65, 85, 0.4);
+    --glass-border-hover: rgba(99, 102, 241, 0.5);
+    --glass-blur: 16px;
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+    --glass-shadow-hover: 0 12px 40px 0 rgba(99, 102, 241, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ===== LENIS SMOOTH SCROLL ===== */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important; /* Desativa native smooth scroll para evitar conflito com Lenis */
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* TCC Otimização de Performance: Desativa pointer-events em toda a página e
+   remove backdrop-filters custosos nos cards durante a rolagem para estabilizar a 60 FPS. */
+.is-scrolling,
+.is-scrolling * {
+  pointer-events: none !important;
+}
+.is-scrolling .game-card,
+.is-scrolling .game-card--placeholder {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 
@@ -253,6 +307,8 @@ body {
     /* Fundo branco semi-transparente */
     backdrop-filter: blur(10px);
     /* Efeito de desfoque no fundo */
+    will-change: backdrop-filter;
+    /* Otimização TCC */
 }
 
 /* Conteúdo interno do header */
@@ -313,6 +369,14 @@ body {
     /* Sombra */
     transition: transform var(--transition-fast);
     /* Transição para hover */
+}
+
+/* Garante tamanho e exibição corretos da imagem do logo (Bugfix) */
+.logo img {
+    width: 40px !important;
+    height: 40px !important;
+    display: block;
+    object-fit: contain;
 }
 
 /* Efeito hover no link do logo */
@@ -859,6 +923,47 @@ body {
 .games-section {
     padding: var(--spacing-12) 0;
     /* Espaçamento vertical */
+    position: relative;
+}
+
+/* Glows de fundo para destacar o Glassmorphism
+   Otimização TCC de Alta Performance: Substituição de filter: blur() por radial-gradient nativo
+   para eliminar sobrecarga de GPU/Shader durante a rolagem, e ativação de aceleração 3D por hardware. */
+.games-section::before,
+.games-section::after {
+    content: '';
+    position: absolute;
+    width: 450px; /* Aumentado ligeiramente para manter a mesma suavidade visual */
+    height: 450px;
+    border-radius: 50%;
+    opacity: 0.12;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-slow);
+    transform: translate3d(0, 0, 0); /* Força criação de camada de composição na GPU */
+    will-change: transform;
+}
+
+.games-section::before {
+    background: radial-gradient(circle, var(--primary) 0%, rgba(99, 102, 241, 0) 70%);
+    top: 15%;
+    left: -120px;
+}
+
+.games-section::after {
+    background: radial-gradient(circle, var(--accent) 0%, rgba(6, 182, 212, 0) 70%);
+    bottom: 15%;
+    right: -120px;
+}
+
+[data-theme="dark"] .games-section::before,
+[data-theme="dark"] .games-section::after {
+    opacity: 0.22;
+}
+
+.games-section > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* Título da seção */
@@ -909,6 +1014,7 @@ body {
     /* Espaço entre itens */
     margin-bottom: var(--spacing-12);
     /* Margem inferior */
+    align-items: stretch;
 }
 
 /* Responsividade do grid */
@@ -935,48 +1041,110 @@ body {
     }
 }
 
-/* ===== CARDS DOS JOGOS ===== */
-.game-card {
+/* ===== SKELETON SCREENS ===== */
+.skeleton-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
     background: var(--surface);
-    /* Fundo branco */
-    border-radius: var(--radius-2xl);
-    /* Bordas bem arredondadas */
-    overflow: hidden;
-    /* Esconde conteúdo que sai das bordas */
-    box-shadow: var(--shadow-md);
-    /* Sombra média */
-    transition: all var(--transition-normal);
-    /* Transição suave */
-    border: 1px solid var(--border);
-    /* Borda sutil */
-    position: relative;
-    /* Para elementos absolutos internos */
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+.skeleton-image-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+.skeleton-content-placeholder {
+    padding: var(--spacing-6);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+.skeleton-title-placeholder, .skeleton-desc-placeholder, .skeleton-button-placeholder {
+    background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: var(--radius-md);
+}
+.skeleton-title-placeholder {
+    height: 24px;
+    width: 60%;
+    margin-bottom: var(--spacing-2);
+}
+.skeleton-desc-placeholder {
+    height: 16px;
+    width: 100%;
+}
+.skeleton-button-placeholder {
+    height: 48px;
+    width: 100%;
+    margin-top: auto;
+    border-radius: var(--radius-lg);
+}
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
-/* Efeito hover no card */
+/* ===== CARDS DOS JOGOS(GLASSMORPHISM) ===== */
+.game-card {
+    background: var(--glass-bg);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--glass-shadow);
+    transition: background var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    /* Otimização TCC: blur reduzido de 16px para 8px durante scroll para performance */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    contain: layout style;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Suavização da borda e fundo ao passar o mouse */
 .game-card:hover {
+    border-color: var(--glass-border-hover);
+    background: var(--glass-bg-hover);
+}
+
+/* Efeito hover no card (apenas fallback quando GSAP não estiver ativo) */
+html:not(.gsap-active) .game-card:hover {
     transform: translateY(-8px);
     /* Move para cima */
-    box-shadow: var(--shadow-xl);
+    box-shadow: var(--glass-shadow-hover);
     /* Sombra maior */
-    border-color: var(--border-hover);
-    /* Borda mais escura */
 }
 
 /* Card placeholder (novo jogo) */
 .game-card--placeholder {
-    border: 2px dashed var(--border);
-    /* Borda tracejada */
-    background: var(--background);
-    /* Fundo diferente */
+    border: 2px dashed var(--glass-border);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: none;
 }
 
-/* Placeholder não tem efeito hover */
+[data-theme="dark"] .game-card--placeholder {
+    background: rgba(30, 41, 59, 0.12);
+}
+
+/* Placeholder não tem efeito hover transform, apenas borda e background sutil */
 .game-card--placeholder:hover {
     transform: none;
-    /* Não move */
-    box-shadow: var(--shadow-md);
-    /* Mantém sombra original */
+    box-shadow: none;
+    border-color: var(--glass-border-hover);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .game-card--placeholder:hover {
+    background: rgba(30, 41, 59, 0.2);
 }
 
 /* ===== IMAGEM DO JOGO ===== */
@@ -1003,16 +1171,44 @@ body {
     /* Transição lenta */
 }
 
-/* Efeito zoom na imagem ao hover do card */
-.game-card:hover .game-image img {
+/* Efeito zoom na imagem ao hover do card (apenas fallback) */
+html:not(.gsap-active) .game-card:hover .game-image img {
     transform: scale(1.05);
     /* Aumenta ligeiramente */
 }
+
+/* ===== EFEITO LETTERBOX BLUR PARA IMAGENS ===== */
+.game-image-letterbox {
+    position: relative;
+    background: #000;
+}
+.game-image-letterbox .img-blur {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    filter: blur(12px) brightness(0.5);
+    opacity: 0.8;
+    z-index: 1;
+}
+.game-image-letterbox .img-main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    z-index: 2;
+}
+
 
 /* ===== CONTEÚDO DO CARD ===== */
 .game-content {
     padding: var(--spacing-6);
     /* Espaçamento interno */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Título do jogo */
@@ -1063,6 +1259,7 @@ body {
     /* Para pseudo-elemento */
     overflow: hidden;
     /* Esconde overflow */
+    margin-top: auto;
 }
 
 /* Efeito de brilho no botão */
@@ -1565,33 +1762,52 @@ body {
     }
 }
 
-/* Aplica animação aos cards */
-.game-card {
+/* Aplica animação aos cards apenas como fallback (se o GSAP não estiver ativo) */
+html:not(.gsap-active) .game-card {
     animation: fadeInUp 0.6s ease-out;
     /* Animação de 0.6s */
 }
 
-/* Delay escalonado para cada card */
-.game-card:nth-child(1) {
+/* Delay escalonado para cada card (apenas fallback) */
+html:not(.gsap-active) .game-card:nth-child(1) {
     animation-delay: 0.1s;
 }
 
 /* Primeiro card */
-.game-card:nth-child(2) {
+html:not(.gsap-active) .game-card:nth-child(2) {
     animation-delay: 0.2s;
 }
 
 /* Segundo card */
-.game-card:nth-child(3) {
+html:not(.gsap-active) .game-card:nth-child(3) {
     animation-delay: 0.3s;
 }
 
 /* Terceiro card */
-.game-card:nth-child(4) {
+html:not(.gsap-active) .game-card:nth-child(4) {
     animation-delay: 0.4s;
 }
 
-/* Quarto card */
+/* Se o GSAP estiver ativo, desativa os hovers e as transições CSS para dar total controle ao GSAP */
+html.gsap-active .logo,
+html.gsap-active .logo-link,
+html.gsap-active .game-card img,
+html.gsap-active .game-card video,
+html.gsap-active .game-card .game-button,
+html.gsap-active .header,
+html.gsap-active .btn-login,
+html.gsap-active .btn-cadastro {
+    transition: none !important;
+}
+
+/* Fine-tuning para Glassmorphism com GSAP: permite transição de cores do card */
+html.gsap-active .game-card {
+    transition: background var(--transition-normal), border-color var(--transition-normal) !important;
+}
+
+
+
+
 
 /* ===== ACESSIBILIDADE ===== */
 
@@ -2005,3 +2221,4 @@ select:focus {
     }
 
 }
+

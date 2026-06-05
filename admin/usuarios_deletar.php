@@ -1,11 +1,5 @@
 <?php
-session_start();
-
-// Verificar se o usuário está logado como administrador
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true) {
-    header('Location: ../login.php');
-    exit();
-}
+require_once 'admin_auth.php';
 
 include '../config/conexao.php';
 /** @var mysqli $conn */

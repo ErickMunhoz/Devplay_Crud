@@ -82,6 +82,17 @@ if (mysqli_num_rows($result) > 0) {
     while ($row = mysqli_fetch_assoc($result)) {
 ?>
                             <article class="game-card" role="listitem">
+                                <!-- Skeleton Overlay -->
+                                <div class="skeleton-overlay">
+                                    <div class="skeleton-image-placeholder"></div>
+                                    <div class="skeleton-content-placeholder">
+                                        <div class="skeleton-title-placeholder"></div>
+                                        <div class="skeleton-desc-placeholder"></div>
+                                        <div class="skeleton-desc-placeholder" style="width: 80%;"></div>
+                                        <div class="skeleton-button-placeholder"></div>
+                                    </div>
+                                </div>
+                                
                                 <div class="game-image">
                                     <?php if (preg_match('/\.mp4($|\?)/i', $row['imagem'])) { ?>
                                         <video src="<?php echo htmlspecialchars($row['imagem']); ?>" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
@@ -105,20 +116,43 @@ if (mysqli_num_rows($result) > 0) {
 }
 ?>
 
-                    <!-- CARD PLACEHOLDER PARA NOVOS JOGOS -->
-                    <article class="game-card game-card--placeholder" role="listitem">
-                        <div class="game-image">
-                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect width='300' height='200' fill='%23e2e8f0' stroke='%2394a3b8' stroke-width='2' stroke-dasharray='10,5'/><text x='150' y='100' text-anchor='middle' fill='%2364748b' font-size='18' font-family='Arial'>+</text></svg>"
-                                alt="Novo Jogo - Em breve"
-                                loading="lazy">
+                    <!-- CARD: FRITAR OVO (LOCAL JS) -->
+                    <article class="game-card" role="listitem">
+                        <div class="game-image" style="background: #0c110c; display: flex; align-items: center; justify-content: center; padding: 20px;">
+                            <pre style="color: #4af626; font-family: monospace; font-size: 10px; line-height: 1.1; margin:0; text-shadow: 0 0 5px #4af626;">
+  ___      ___
+ /   \    /   \
+| (O) |  | (O) |
+ \___/    \___/
+  FRITAR  OVO
+                            </pre>
                         </div>
                         <div class="game-content">
-                            <h3 class="game-title">Novo Jogo</h3>
-                            <p class="game-description">Em breve! Espaço reservado para novos jogos criados pelos alunos</p>
-                            <button class="game-button game-button--disabled"
-                                disabled
-                                aria-label="Novo jogo em desenvolvimento">
-                                Em Desenvolvimento
+                            <h3 class="game-title">Fritar Ovo (Terminal)</h3>
+                            <p class="game-description">Aline esqueceu de fazer compras! Ajude-a a preparar o jantar usando raciocínio lógico neste simulador retro ASCII.</p>
+                            <!-- O data-type="local" usa window.location.href no JS existente, em vez do modal iframe -->
+                            <button class="game-button"
+                                onclick="window.location.href='egg_game.php';"
+                                aria-label="Jogar Fritar Ovo">
+                                Jogar Agora
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- CARD: FRITAR OVO V2 (COZINHA VISUAL) -->
+                    <article class="game-card" role="listitem">
+                        <div class="game-image game-image-letterbox">
+                            <img class="img-main" src="games/egg_game_v2/images/bgtelainicial.png" alt="Fritar Ovo v2" loading="lazy">
+                            <img class="img-blur" src="games/egg_game_v2/images/bgtelainicial.png" alt="" aria-hidden="true" loading="lazy">
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Fritar Ovo v2 (Cozinha)</h3>
+                            <p class="game-description">Ajude a Aline a preparar a receita perfeita nesta nova versão com uma cozinha visual em tempo real, status detalhados e novas mecânicas de algoritmos.</p>
+                            <button class="game-button"
+                                data-type="internal"
+                                data-url="games/egg_game_v2/index.html"
+                                aria-label="Jogar Fritar Ovo v2">
+                                Jogar Agora
                             </button>
                         </div>
                     </article>
@@ -243,7 +277,12 @@ if (mysqli_num_rows($result) > 0) {
 
     <!-- JAVASCRIPT -->
     <!-- Carregado no final para garantir que o HTML já foi processado -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/gsap_animations.js"></script>
 </body>
 
 </html>
+

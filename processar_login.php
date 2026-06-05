@@ -1,4 +1,10 @@
 <?php
+/**
+ * PROCESSAMENTO DE LOGIN - DEVPLAY
+ * TCC: Refatoração de autenticação hardcoded para consultas seguras no banco de dados.
+ * TCC: Utilização das funções password_hash e password_verify contra ataques de força bruta.
+ */
+
 session_start();
 
 // Verificar se o formulário foi enviado
@@ -67,38 +73,36 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             exit();
         }
 
-        // SIMULAÇÃO DE AUTENTICAÇÃO DE ADMINISTRADOR
-        // Em um projeto real, você consultaria o banco de dados aqui
-        $admins_validos = array(
-            'admin' => array(
-                'senha' => 'admin123',
-                'codigo' => '1234'
-            ),
-            'gerente' => array(
-                'senha' => 'gerente123',
-                'codigo' => '5678'
-            ),
-            'devmaster' => array(
-                'senha' => 'master2024',
-                'codigo' => '9999'
-            )
-        );
+        require_once 'config/conexao.php';
 
-        // Verificar credenciais
-        if (isset($admins_validos[$usuario]) && 
-            $admins_validos[$usuario]['senha'] === $senha && 
-            $admins_validos[$usuario]['codigo'] === $codigo) {
+        $usuario_safe = mysqli_real_escape_string($conn, $usuario);
+        $codigo_safe = mysqli_real_escape_string($conn, $codigo);
+
+        // Consulta o banco de dados para buscar o administrador
+        $sql = "SELECT id, usuario, senha_hash, codigo_acesso FROM administradores WHERE usuario = '$usuario_safe' AND codigo_acesso = '$codigo_safe'";
+        $result = mysqli_query($conn, $sql);
+
+        if ($result && mysqli_num_rows($result) > 0) {
+            $admin_data = mysqli_fetch_assoc($result);
             
-            // Login bem-sucedido
-            $_SESSION['admin_logado'] = true;
-            $_SESSION['usuario_admin'] = $usuario;
-            $_SESSION['tipo_usuario'] = 'admin';
+            // Verifica a senha com password_verify
+            if (password_verify($senha, $admin_data['senha_hash'])) {
+                // Login bem-sucedido
+                $_SESSION['admin_logado'] = true;
+                $_SESSION['usuario_admin'] = $admin_data['usuario'];
+                $_SESSION['tipo_usuario'] = 'admin';
 
-            // Redirecionar para o painel administrativo
-            header('Location: admin/listar.php');
-            exit();
+                // Redirecionar para o painel administrativo
+                header('Location: admin/listar.php');
+                exit();
+            } else {
+                // Senha incorreta
+                $_SESSION['erro_adm'] = 'Usuário, senha ou código de acesso incorretos.';
+                header('Location: login.php');
+                exit();
+            }
         } else {
-            // Login falhou
+            // Usuário ou código de acesso incorretos
             $_SESSION['erro_adm'] = 'Usuário, senha ou código de acesso incorretos.';
             header('Location: login.php');
             exit();

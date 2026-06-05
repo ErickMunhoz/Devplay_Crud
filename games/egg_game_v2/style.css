@@ -1,0 +1,394 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101014;
+  color: #f4f1e8;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+#app {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 0px;
+}
+
+#visual,
+#status,
+#mensagem,
+#acoes,
+#submenu,
+#historico {
+  border: 1px solid #4a4a52;
+  background: #181820;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+#visual {
+  min-height: 0 !important;
+  overflow: hidden;
+  line-height: 1.12;
+  font-size: clamp(10px, 1.82vh, 16px);
+  padding: 2.5vh 8%;
+  display: block;
+}
+
+#status,
+#mensagem,
+#historico {
+  white-space: pre-wrap;
+}
+
+#mensagem {
+  min-height: 0 !important;
+  color: #05F1C7;
+  padding: 10px;
+  font-size: clamp(12px, 2vh, 16px);
+  overflow-y: auto;
+}
+
+button {
+  margin: 4px;
+  padding: 10px 12px;
+  border: 1px solid #9c27b0;
+  background: #05F1C7;
+  color: #000000;
+  font: inherit;
+  cursor: pointer;
+  font-weight: bolder;
+}
+
+button:hover {
+  background: #9c27b0;
+   color: #05F1C7;
+}
+
+button:disabled {
+  color: #888;
+  cursor: not-allowed;
+}
+
+/*COR DOS STATUS*/
+
+.danger {
+  border-color: #a95252;
+  color: #ffd2d2;
+}
+
+.aberto {
+  color: #05f7ff;
+}
+
+.fechado {
+  color: #787978;
+}
+
+.ligado {
+  color: #fffb05;
+}
+
+.desligado {
+  color: #787978;
+}
+
+.perfeito {
+  color: #7CFF9B;
+}
+
+.bom {
+  color: #FFE66D;
+}
+
+.alerta {
+  color: #787978;
+}
+
+.ruim {
+  color: #ff3737;
+}
+
+.neutro {
+  color: #F4F1E8;
+}
+
+/*BOTAO GAME OVER*/
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.76);
+  z-index: 10;
+}
+
+#tela-tutorial {
+  background-image: url("images/bgtutorial.png");
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+}
+
+
+.modal.escondido {
+  display: none;
+}
+
+.modal-caixa {
+  width: min(440px, 100%);
+  border: 1px solid #05F1C7;
+  background: #0E073F;
+  padding: 22px;
+  text-align: center;
+}
+
+.modal-caixa h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.modal-caixa p {
+  margin: 0 0 18px;
+  white-space: pre-wrap;
+}
+
+/*Esconder-Mostrar*/
+
+.tela {
+  min-height: 100vh;
+}
+
+.escondido {
+  display: none !important;
+}
+
+/*IMAGEM DE FUNDO TELAS*/
+
+#tela-inicial {
+  background-image: url("images/bgtelainicial.png");
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  position: relative;
+}
+
+/*HEADER*/
+
+.botoes-iniciais {
+  position: absolute;
+
+  bottom: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 100px;
+
+  
+
+  font-size: 42px;
+  cursor: pointer;
+}
+
+.botoes-iniciais button:first-child {
+  background-color: #9c27b0;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  width: 280px;
+  height: 110px;
+}
+
+.botoes-iniciais button:first-child:hover {
+  background: #05F1C7;
+   color: #000000;
+}
+
+.botoes-iniciais button:last-child {
+  background-color: #9c27b0;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  width: 280px;
+  height: 110px;
+}
+
+.botoes-iniciais button:last-child:hover {
+  background: #05F1C7;
+   color: #000000;
+}
+
+
+#tela-jogo {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  grid-template-rows: auto 1.2fr 0.8fr auto auto;
+  gap: 8px;
+  padding: 10px;
+  align-items: stretch;
+}
+
+#tela-jogo > * {
+  margin-bottom: 0 !important;
+}
+
+#status {
+  min-height: 0 !important;
+  overflow-y: auto;
+  padding: 10px;
+  font-size: clamp(12px, 2vh, 16px);
+}
+
+#acoes,
+#submenu {
+  padding: 8px;
+}
+
+#tela-jogo button {
+  padding: 6px 12px;
+  margin: 2px;
+  font-size: clamp(10px, 1.5vh, 14px);
+}
+
+
+#botoes-topo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#topo-jogo {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  border: 1px solid #05F1C7;
+  background: #606CF5;
+  padding: 10px 14px;
+}
+
+
+#visual {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  height: 100%;
+  margin: 0;
+}
+
+#status {
+  grid-column: 1;
+  grid-row: 2;
+  height: 100%;
+  margin: 0;
+}
+
+#mensagem {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+#acoes,
+#submenu {
+  grid-column: 1 / 3;
+}
+
+#acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#acoes button,
+#submenu button {
+  flex: 1 1 120px;
+}
+
+/*HISTORICO*/
+
+#historico-texto {
+  max-height: 50vh;
+  overflow: auto;
+  text-align: left;
+  white-space: pre-wrap;
+  border: 1px solid #4a4a52;
+  padding: 12px;
+  background: #101014;
+}
+
+#historico {
+  display: none;
+}
+
+
+
+/*GUARDAR AÇÕES*/
+
+#acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.grupo-acoes,
+.grupo-sistema {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#acoes button {
+  flex: 0 0 auto;
+  min-width: 110px;
+}
+
+#acoes button.ativo {
+  background: #9c27b0;
+  color: #05F1C7;
+  border-color: #9c27b0;
+}
+
+#acoes button.finalizar {
+  background: #9b27b0a4;
+  border-color: #9c27b0;
+  color: #f4fff7;
+}
+
+#acoes button.finalizar:hover {
+  background: #9c27b0;
+}
+
+#acoes button.reiniciar {
+  background: #606cf583;
+  border-color: #606CF5;
+  color: #fff0f0;
+}
+
+#acoes button.reiniciar:hover {
+  background: #606CF5;
+}
+
+/*ZONA COLORIDA*/
+
+.zona-atual {
+  color: #fbff02;
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-thickness: auto;
+}
+
+/*MODAL COZINHA AMPLIAÇÃO*/
+.cozinha-modal-caixa {
+  width: min(800px, 95%) !important;
+}

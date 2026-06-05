@@ -1,11 +1,5 @@
 <?php
-session_start();
-
-// Verificar se o usuário está logado como administrador
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true) {
-    header('Location: ../login.php');
-    exit();
-}
+require_once 'admin_auth.php';
 
 include '../config/conexao.php';
 /** @var mysqli $conn */
@@ -65,110 +59,8 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar Usuário - DevPlay Admin</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
     <script src="../js/theme.js"></script>
-    <style>
-        .admin-container {
-            padding-top: 140px;
-            padding-bottom: 50px;
-        }
-
-        .form-container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: var(--surface);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: var(--shadow-md);
-        }
-
-        .form-header {
-            margin-bottom: 30px;
-        }
-
-        .form-header h2 {
-            font-size: var(--font-size-2xl);
-            color: var(--text-primary);
-            margin-bottom: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-            font-weight: 600;
-            font-size: var(--font-size-sm);
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: var(--font-size-base);
-            background: var(--surface);
-            color: var(--text-primary);
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-submit:hover {
-            opacity: 0.9;
-        }
-
-        .btn-voltar {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background: var(--surface-hover);
-            color: var(--text-primary);
-            text-decoration: none;
-            border-radius: 6px;
-            transition: 0.3s;
-        }
-
-        .btn-voltar:hover {
-            background: var(--border);
-        }
-
-        .alert {
-            padding: 15px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            font-size: var(--font-size-sm);
-        }
-
-        .alert-erro {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: var(--error);
-            border-left: 4px solid var(--error);
-        }
-
-        .alert-sucesso {
-            background-color: rgba(16, 185, 129, 0.1);
-            color: var(--success);
-            border-left: 4px solid var(--success);
-        }
-    </style>
 </head>
 <body>
     <?php include '../components/header.php'; ?>
@@ -219,6 +111,11 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
     </main>
 
-    <script src="../js/main.js"></script>
+    <!-- Biblioteca GSAP para animações -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="../js/gsap_animations.js"></script>
 </body>
 </html>
+
+

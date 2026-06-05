@@ -1,8 +1,10 @@
 <?php
 session_start();
 include 'config/conexao.php';
+/** @var mysqli $conn */
 
 // Se o usuário já está logado, redireciona para a página inicial
+
 if(isset($_SESSION['usuario_logado'])) {
     header('Location: index.php');
     exit();
@@ -270,6 +272,11 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
     </div>
 
-    <script src="js/main.js"></script>
+    <!-- Biblioteca GSAP para animações -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/gsap_animations.js"></script>
 </body>
 </html>
+
+

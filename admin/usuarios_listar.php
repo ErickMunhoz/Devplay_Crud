@@ -1,16 +1,12 @@
 <?php
-session_start();
-
-// Verificar se o usuário está logado como administrador
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true) {
-    header('Location: ../login.php');
-    exit();
-}
+require_once 'admin_auth.php';
 
 include '../config/conexao.php';
+/** @var mysqli $conn */
 
 $sql = "SELECT * FROM usuarios ORDER BY data_cadastro DESC";
 $result = mysqli_query($conn, $sql);
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -20,92 +16,10 @@ $result = mysqli_query($conn, $sql);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gerenciar Usuários - DevPlay</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
     
     <!-- JAVASCRIPT: Lógica do tema carregada bem cedo para evitar piscar de tela -->
     <script src="../js/theme.js"></script>
-    <style>
-        .admin-container {
-            padding-top: 140px;
-            padding-bottom: 50px;
-        }
-
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-            border: none;
-        }
-
-        .btn-add {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        .btn-edit {
-            background-color: var(--warning);
-            color: white;
-        }
-
-        .btn-delete {
-            background-color: var(--error);
-            color: white;
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-        }
-
-        .action-container {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            border-radius: 12px;
-            box-shadow: var(--shadow-md);
-            background: var(--surface);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 600px;
-        }
-
-        th,
-        td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            background-color: var(--surface-hover);
-            color: var(--text-primary);
-        }
-
-        .no-data {
-            text-align: center;
-            padding: 40px;
-            color: var(--text-secondary);
-        }
-    </style>
 </head>
 
 <body>
@@ -163,7 +77,12 @@ $result = mysqli_query($conn, $sql);
         </div>
     </main>
 
-    <script src="../js/main.js"></script>
+    <!-- Biblioteca GSAP para animações -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="../js/gsap_animations.js"></script>
 </body>
 
 </html>
+
+

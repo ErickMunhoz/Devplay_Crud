@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="images/logo.svg">
+    <title>DevPlay - Fritar Ovo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="tela-inicial" class="tela">
+
+        <div class="botoes-iniciais">
+            <button id="btn-jogar">Jogar</button>
+            <button id="btn-tutorial">Tutorial</button>
+        </div>
+            
+      </section>
+
+<section id="tela-tutorial" class="tela escondido">
+
+  <div class="botoes-iniciais">
+    <button id="btn-voltar-inicio">Voltar</button>
+    <button id="btn-mostrar-tutorial">Regras</button>
+    
+  </div>
+
+  
+</section>
+
+
+
+<section id="tela-jogo" class="tela escondido">
+      <header id="topo-jogo">
+        <div>
+            <img id="logo-jogo" src="images/DEV-PLAY-LOGO-Aline.svg" alt="DevPlay" width="90px" height="70px"/>
+        </div>
+        <div>
+          <button id="btn-cozinha-jogo" type="button">Ver Cozinha</button>
+          <button id="btn-historico-jogo" type="button">Historico</button>
+          <button id="btn-tutorial-jogo" type="button">Tutorial</button>
+        </div>
+          
+      </header>
+
+      
+  <pre id="visual"></pre>
+  <section id="status"></section>
+  <section id="mensagem"></section>
+  <section id="acoes"></section>
+  <section id="submenu"></section>
+  
+</section>
+    </main>
+
+
+<div id="historico-modal" class="modal escondido">
+  <div class="modal-caixa">
+    <h2>Historico</h2>
+
+    <pre id="historico-texto"></pre>
+
+    <button id="btn-imprimir-historico" type="button">Imprimir .txt</button>
+    <button id="btn-fechar-historico" type="button">Fechar</button>
+  </div>
+</div>
+
+<div id="cozinha-modal" class="modal escondido">
+  <div class="modal-caixa cozinha-modal-caixa">
+    <h2>Mapa da Cozinha</h2>
+
+    <div style="margin-bottom: 15px; border: 1px solid #05F1C7; overflow: hidden; border-radius: 8px;">
+      <img src="images/bgtutorial.png" alt="Mapa da Cozinha" style="width: 100%; height: auto; display: block;" />
+    </div>
+
+    <button id="btn-fechar-cozinha" type="button">Fechar</button>
+  </div>
+</div>
+
+
+
+<div id="tutorial-modal" class="modal escondido">
+      <div class="modal-caixa">
+          <h2>Tutorial</h2>
+          <p id="tutorial-texto"></p>
+          <button id="btn-tutorial-jogar">Jogar</button>
+          <button id="btn-tutorial-voltar">Voltar</button>
+      </div>
+    </div>
+
+    
+
+    <div id="game-over-modal" class="modal escondido">
+      <div class="modal-caixa">
+        <h2>GAME OVER</h2>
+          <p id="game-over-texto"></p>
+        <button id="game-over-reiniciar" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

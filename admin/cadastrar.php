@@ -1,12 +1,7 @@
-<!DOCTYPE <?php
-session_start();
-
-// Verificar se o usuário está logado como administrador
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true) {
-    header('Location: ../login.php');
-    exit();
-}
+<?php
+require_once 'admin_auth.php';
 ?>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -14,70 +9,10 @@ if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar Jogo - DevPlay</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
 
     <!-- JAVASCRIPT: Lógica do tema carregada bem cedo para evitar piscar de tela -->
     <script src="../js/theme.js"></script>
-    <style>
-        .admin-container {
-            padding-top: 140px;
-            padding-bottom: 50px;
-        }
-
-        .form-card {
-            background: var(--surface);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: var(--shadow-md);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-family: inherit;
-            background: var(--background);
-            color: var(--text-primary);
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-            border: none;
-            width: 100%;
-        }
-
-        .btn-save {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        .btn-cancel {
-            background-color: var(--text-muted);
-            color: white;
-            text-align: center;
-            display: inline-block;
-            margin-top: 10px;
-        }
-    </style>
 </head>
 
 <body>
@@ -105,7 +40,7 @@ if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true) {
                 </div>
 
                 <div class="form-group">
-                    <label for="tipo" style="display: flex; align-items: center; gap: 8px;">
+                    <label for="tipo" class="label-flex">
                         Tipo de Jogo
                         <span class="tooltip-icon" tabindex="0" title="Sites muito famosos ou externos (ex: codedex.io) bloqueiam que suas páginas sejam abertas dentro de um 'modal' (iframe) de outros sites. Tem um script inteligente nas páginas de Cadastrar e Editar, onde usando o arquivo check_iframe.php, se você digitar um link que comece com http:// ou https:// na URL do jogo, o sistema manda um 'espião' rápido lá no servidor do jogo (em menos de 1 segundo). Se o servidor do jogo confirmar que aceita ser aberto dentro de modal (sem dar o erro de recusa), legal, ele não muda o 'Tipo de Jogo'. MAS SE ELE DETECTAR O ERRO (que o site bloqueia), O 'Tipo de Jogo' vira 'Externo' sozinho. Assim, em vez do jogo tentar abrir dentro do nosso modal onde daria o erro de conexão recusada, ele vai abrir certinho em uma nova aba do navegador.">?</span>
                     </label>
@@ -176,6 +111,11 @@ if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true) {
             }
         });
     </script>
+
+    <!-- Biblioteca GSAP para animações -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="../js/gsap_animations.js"></script>
 </body>
 
-</html>
+</html>

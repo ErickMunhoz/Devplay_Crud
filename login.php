@@ -93,10 +93,13 @@ $page_title = 'Login';
             display: none;
         }
 
-        .login-content.active {
-            display: block;
+        html:not(.gsap-active) .login-content.active {
             animation: fadeIn 0.3s ease;
         }
+        .login-content.active {
+            display: block;
+        }
+
 
         @keyframes fadeIn {
             from {
@@ -309,13 +312,14 @@ $page_title = 'Login';
                 </div>
             <?php else: ?>
             <div class="login-tabs">
-                <button class="login-tab active" onclick="switchTab('usuario')">
+                <button class="login-tab active" onclick="switchTab('usuario', this)">
                     👤 Usuário
                 </button>
-                <button class="login-tab" onclick="switchTab('adm')">
+                <button class="login-tab" onclick="switchTab('adm', this)">
                     🔐 Administrador
                 </button>
             </div>
+
 
             <!-- Conteúdo de Login - Usuário -->
             <div id="usuario" class="login-content active">
@@ -395,23 +399,70 @@ $page_title = 'Login';
     </div>
 
     <script>
-        // Função para alternar entre as abas
-        function switchTab(tab) {
-            // Ocultar todos os conteúdos
-            document.getElementById('usuario').classList.remove('active');
-            document.getElementById('adm').classList.remove('active');
+        // Função para alternar entre as abas de forma extremamente segura e opcionalmente animada com GSAP
+        function switchTab(tab, element) {
+            const targetContent = document.getElementById(tab);
+            if (!targetContent) return;
 
-            // Remover classe active de todos os botões
+            // Se a aba selecionada já for a ativa, não faz nada (evita loops e bugs de clique duplo)
+            if (targetContent.classList.contains('active')) return;
+
+            const activeContent = document.querySelector('.login-content.active');
+            
+            // Remove a classe active de todos os botões e adiciona ao botão clicado
             document.querySelectorAll('.login-tab').forEach(btn => {
                 btn.classList.remove('active');
             });
+            
+            if (element) {
+                element.classList.add('active');
+            } else {
+                // Fallback automático se a função for invocada programaticamente (ex: no carregamento ou erro)
+                document.querySelectorAll('.login-tab').forEach(btn => {
+                    const onclickAttr = btn.getAttribute('onclick');
+                    if (onclickAttr && onclickAttr.includes(tab)) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
 
-            // Mostrar o conteúdo selecionado
-            document.getElementById(tab).classList.add('active');
-
-            // Adicionar classe active ao botão clicado
-            event.target.classList.add('active');
+            // Transição premium usando GSAP se estiver disponível
+            if (typeof gsap !== 'undefined') {
+                if (activeContent) {
+                    // Efeito elegante de saída: desce um pouco, encolhe e desaparece
+                    gsap.to(activeContent, {
+                        opacity: 0,
+                        y: -10,
+                        scale: 0.98,
+                        duration: 0.15,
+                        onComplete: () => {
+                            activeContent.classList.remove('active');
+                            
+                            // Ativa o novo conteúdo e faz surgir de baixo
+                            targetContent.classList.add('active');
+                            gsap.fromTo(targetContent,
+                                { opacity: 0, y: 15, scale: 0.98 },
+                                { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power2.out' }
+                            );
+                        }
+                    });
+                } else {
+                    targetContent.classList.add('active');
+                    gsap.fromTo(targetContent,
+                        { opacity: 0, y: 15, scale: 0.98 },
+                        { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power2.out' }
+                    );
+                }
+            } else {
+                // Fallback instantâneo e limpo sem GSAP
+                if (activeContent) {
+                    activeContent.classList.remove('active');
+                }
+                targetContent.classList.add('active');
+            }
         }
+
+
 
         // Validação do formulário de usuário
         function validateUserLogin() {
@@ -480,5 +531,11 @@ $page_title = 'Login';
         });
     </script>
     <?php endif; ?>
+
+    <!-- Biblioteca GSAP para animações -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/gsap_animations.js"></script>
 </body>
 </html>
+

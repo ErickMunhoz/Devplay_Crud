@@ -1,4 +1,5 @@
 <?php
+/** @var mysqli $conn */
 /**
  * Script Automático de Backup do Banco de Dados
  * 
@@ -35,30 +36,34 @@ $sqlDump .= "    url VARCHAR(255) NOT NULL,\n";
 $sqlDump .= "    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n";
 $sqlDump .= ");\n\n";
 
-// 2. Busca todos os jogos cadastrados atualmente no banco
-$result = mysqli_query($conn, "SELECT * FROM jogos");
+try {
+    // 2. Busca todos os jogos cadastrados atualmente no banco
+    $result = mysqli_query($conn, "SELECT * FROM jogos");
 
-// Se houver algum jogo, preparamos o comando INSERT
-if ($result && mysqli_num_rows($result) > 0) {
-    $sqlDump .= "INSERT INTO jogos (id, titulo, descricao, imagem, tipo, url, created_at) VALUES \n";
+    // Se houver algum jogo, preparamos o comando INSERT
+    if ($result && mysqli_num_rows($result) > 0) {
+        $sqlDump .= "INSERT INTO jogos (id, titulo, descricao, imagem, tipo, url, created_at) VALUES \n";
 
-    $rows = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        // Precisamos escapar aspas simples para não quebrar o código SQL
-        $id = $row['id'];
-        $titulo = mysqli_real_escape_string($conn, $row['titulo']);
-        $descricao = mysqli_real_escape_string($conn, $row['descricao']);
-        $imagem = mysqli_real_escape_string($conn, $row['imagem']);
-        $tipo = mysqli_real_escape_string($conn, $row['tipo']);
-        $url = mysqli_real_escape_string($conn, $row['url']);
-        $createdAt = mysqli_real_escape_string($conn, $row['created_at']);
+        $rows = [];
+        while ($row = mysqli_fetch_assoc($result)) {
+            // Precisamos escapar aspas simples para não quebrar o código SQL
+            $id = $row['id'];
+            $titulo = mysqli_real_escape_string($conn, $row['titulo']);
+            $descricao = mysqli_real_escape_string($conn, $row['descricao']);
+            $imagem = mysqli_real_escape_string($conn, $row['imagem']);
+            $tipo = mysqli_real_escape_string($conn, $row['tipo']);
+            $url = mysqli_real_escape_string($conn, $row['url']);
+            $createdAt = mysqli_real_escape_string($conn, $row['created_at']);
 
-        // Monta a linha de cada jogo no formato SQL: (1, 'Mario', 'Desc...', '...', '...', '...')
-        $rows[] = "($id, '$titulo', '$descricao', '$imagem', '$tipo', '$url', '$createdAt')";
+            // Monta a linha de cada jogo no formato SQL: (1, 'Mario', 'Desc...', '...', '...', '...')
+            $rows[] = "($id, '$titulo', '$descricao', '$imagem', '$tipo', '$url', '$createdAt')";
+        }
+
+        // Junta todas as linhas separadas por vírgula e adiciona Ponto e Vírgula no fim
+        $sqlDump .= implode(",\n", $rows) . ";\n\n";
     }
-
-    // Junta todas as linhas separadas por vírgula e adiciona Ponto e Vírgula no fim
-    $sqlDump .= implode(",\n", $rows) . ";\n\n";
+} catch (mysqli_sql_exception $e) {
+    // Tabela não existe ou outro erro, ignorar inserção de dados
 }
 
 // ----------------------------------------------------
@@ -74,23 +79,27 @@ $sqlDump .= "    senha VARCHAR(255) NOT NULL,\n";
 $sqlDump .= "    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n";
 $sqlDump .= ");\n\n";
 
-$resultUsuarios = mysqli_query($conn, "SELECT * FROM usuarios");
+try {
+    $resultUsuarios = mysqli_query($conn, "SELECT * FROM usuarios");
 
-if ($resultUsuarios && mysqli_num_rows($resultUsuarios) > 0) {
-    $sqlDump .= "INSERT INTO usuarios (id, nome, email, senha, data_cadastro) VALUES \n";
+    if ($resultUsuarios && mysqli_num_rows($resultUsuarios) > 0) {
+        $sqlDump .= "INSERT INTO usuarios (id, nome, email, senha, data_cadastro) VALUES \n";
 
-    $rowsUsuarios = [];
-    while ($rowU = mysqli_fetch_assoc($resultUsuarios)) {
-        $idU = $rowU['id'];
-        $nomeU = mysqli_real_escape_string($conn, $rowU['nome']);
-        $emailU = mysqli_real_escape_string($conn, $rowU['email']);
-        $senhaU = mysqli_real_escape_string($conn, $rowU['senha']);
-        $dataCadastroU = mysqli_real_escape_string($conn, $rowU['data_cadastro']);
+        $rowsUsuarios = [];
+        while ($rowU = mysqli_fetch_assoc($resultUsuarios)) {
+            $idU = $rowU['id'];
+            $nomeU = mysqli_real_escape_string($conn, $rowU['nome']);
+            $emailU = mysqli_real_escape_string($conn, $rowU['email']);
+            $senhaU = mysqli_real_escape_string($conn, $rowU['senha']);
+            $dataCadastroU = mysqli_real_escape_string($conn, $rowU['data_cadastro']);
 
-        $rowsUsuarios[] = "($idU, '$nomeU', '$emailU', '$senhaU', '$dataCadastroU')";
+            $rowsUsuarios[] = "($idU, '$nomeU', '$emailU', '$senhaU', '$dataCadastroU')";
+        }
+
+        $sqlDump .= implode(",\n", $rowsUsuarios) . ";\n\n";
     }
-
-    $sqlDump .= implode(",\n", $rowsUsuarios) . ";\n\n";
+} catch (mysqli_sql_exception $e) {
+    // Tabela não existe ou outro erro, ignorar inserção de dados
 }
 
 // 3. Salva todo o texto gerado dentro do arquivo backup_data.sql
